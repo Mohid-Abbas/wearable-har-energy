@@ -1,0 +1,1090 @@
+{
+ "datasets": {
+  "mhealth": {
+   "info": {
+    "n_windows": 2544,
+    "n_features": 122,
+    "n_classes": 12,
+    "n_subjects": 10,
+    "class_counts": {
+     "Standing": 230,
+     "Sitting": 230,
+     "Lying": 230,
+     "Walking": 230,
+     "Cycling": 230,
+     "Jogging": 230,
+     "Running": 230,
+     "Stairs": 224,
+     "ArmsElevation": 216,
+     "Crouching": 216,
+     "WaistBends": 208,
+     "Jumping": 70
+    },
+    "subject_counts": {
+     "S02": 264,
+     "S03": 263,
+     "S04": 263,
+     "S01": 262,
+     "S09": 255,
+     "S05": 252,
+     "S10": 250,
+     "S07": 250,
+     "S08": 246,
+     "S06": 239
+    }
+   },
+   "A": {
+    "knee": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 0.15,
+     "n_features": 18,
+     "acc_mean": 0.9916230366492147,
+     "acc_std": 0.0030133152966548013,
+     "mcr_mean": 0.008376963350785327,
+     "f1_mean": 0.9908827048748036,
+     "f1_std": 0.0027876997530021925,
+     "energy_mean": 4637.764,
+     "energy_std": 748.4939653597751
+    },
+    "onept": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 0.15,
+     "n_features": 18,
+     "acc_mean": 0.9916230366492147,
+     "acc_std": 0.0030133152966548013,
+     "mcr_mean": 0.008376963350785327,
+     "f1_mean": 0.9908827048748036,
+     "f1_std": 0.0027876997530021925,
+     "energy_mean": 4637.764,
+     "energy_std": 748.4939653597751
+    },
+    "full": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 1.0,
+     "n_features": 122,
+     "acc_mean": 0.9908376963350787,
+     "acc_std": 0.0033370546554927156,
+     "mcr_mean": 0.009162303664921457,
+     "f1_mean": 0.9901342368553168,
+     "f1_std": 0.004045062003665363,
+     "energy_mean": 19591.079999999987,
+     "energy_std": 0.0
+    },
+    "best": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 0.25,
+     "n_features": 30,
+     "acc_mean": 0.9958115183246073,
+     "acc_std": 0.0025177204269203283,
+     "mcr_mean": 0.004188481675392675,
+     "f1_mean": 0.9949108049179983,
+     "f1_std": 0.0033062272678883614,
+     "energy_mean": 8669.596000000001,
+     "energy_std": 190.14234215450313
+    },
+    "stable_features_knee": [
+     "acc_sma",
+     "accx_npeaks",
+     "accy_energy",
+     "accy_growthfactor",
+     "accy_iqr",
+     "accy_max",
+     "accy_mean",
+     "accy_median",
+     "accy_min",
+     "accy_npeaks",
+     "accy_spectralmean",
+     "accz_fftmean",
+     "accz_mean",
+     "accz_median",
+     "gyrox_max",
+     "gyroy_max",
+     "gyroy_spectralmean",
+     "gyroz_rms"
+    ],
+    "acc_min": 0.7463350785340314,
+    "acc_max": 0.9958115183246073,
+    "energy_saving_pct": 76.32716522008994,
+    "acc_drop_pts": -0.07853403141360182,
+    "table": [
+     {
+      "method": "LR-RFE",
+      "fraction": 0.05,
+      "n_features": 6,
+      "acc_mean": 0.9324607329842932,
+      "acc_std": 0.0072048999709544,
+      "mcr_mean": 0.0675392670157067,
+      "f1_mean": 0.9320420784022054,
+      "f1_std": 0.0075811656255356,
+      "energy_mean": 3212.608,
+      "energy_std": 555.4345605199593
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.1,
+      "n_features": 12,
+      "acc_mean": 0.9827225130890052,
+      "acc_std": 0.0040765475137166,
+      "mcr_mean": 0.0172774869109947,
+      "f1_mean": 0.982366163700546,
+      "f1_std": 0.0046649923722402,
+      "energy_mean": 4253.608,
+      "energy_std": 673.0910716388981
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.2,
+      "n_features": 24,
+      "acc_mean": 0.9945026178010472,
+      "acc_std": 0.0023414324371726,
+      "mcr_mean": 0.0054973821989528,
+      "f1_mean": 0.9942231399581678,
+      "f1_std": 0.0022970398151068,
+      "energy_mean": 6968.4220000000005,
+      "energy_std": 1340.9391106496964
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.3,
+      "n_features": 37,
+      "acc_mean": 0.9952879581151832,
+      "acc_std": 0.0011707162185862,
+      "mcr_mean": 0.0047120418848167,
+      "f1_mean": 0.9944177389783868,
+      "f1_std": 0.0017573904189739,
+      "energy_mean": 9725.156,
+      "energy_std": 698.0224318601813
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.5,
+      "n_features": 61,
+      "acc_mean": 0.993193717277487,
+      "acc_std": 0.0023414324371725,
+      "mcr_mean": 0.006806282722513,
+      "f1_mean": 0.9917649622428382,
+      "f1_std": 0.0032302659425897,
+      "energy_mean": 12648.89,
+      "energy_std": 687.0304511810233
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 1.0,
+      "n_features": 122,
+      "acc_mean": 0.9908376963350788,
+      "acc_std": 0.0033370546554927,
+      "mcr_mean": 0.0091623036649214,
+      "f1_mean": 0.9901342368553168,
+      "f1_std": 0.0040450620036653,
+      "energy_mean": 19591.079999999987,
+      "energy_std": 0.0
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.05,
+      "n_features": 6,
+      "acc_mean": 0.7463350785340314,
+      "acc_std": 0.0131997929167316,
+      "mcr_mean": 0.2536649214659686,
+      "f1_mean": 0.7322597302232245,
+      "f1_std": 0.0200082815566618,
+      "energy_mean": 4739.168,
+      "energy_std": 625.9246203976965
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.1,
+      "n_features": 12,
+      "acc_mean": 0.8335078534031414,
+      "acc_std": 0.0149638875256835,
+      "mcr_mean": 0.1664921465968586,
+      "f1_mean": 0.8323802164177245,
+      "f1_std": 0.0211639851195344,
+      "energy_mean": 8781.964,
+      "energy_std": 701.8424673885157
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.2,
+      "n_features": 24,
+      "acc_mean": 0.9547120418848168,
+      "acc_std": 0.0177451385655312,
+      "mcr_mean": 0.0452879581151832,
+      "f1_mean": 0.9553907349943896,
+      "f1_std": 0.0175634648549908,
+      "energy_mean": 13625.512,
+      "energy_std": 172.3181067676872
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.3,
+      "n_features": 37,
+      "acc_mean": 0.9837696335078532,
+      "acc_std": 0.0040975067650519,
+      "mcr_mean": 0.0162303664921466,
+      "f1_mean": 0.982630646459698,
+      "f1_std": 0.0054138281789821,
+      "energy_mean": 14513.122000000005,
+      "energy_std": 84.50548100567151
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.5,
+      "n_features": 61,
+      "acc_mean": 0.9892670157068062,
+      "acc_std": 0.0054283877888292,
+      "mcr_mean": 0.0107329842931937,
+      "f1_mean": 0.9880540108651252,
+      "f1_std": 0.0060654050614961,
+      "energy_mean": 16532.48,
+      "energy_std": 354.1156930298353
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 1.0,
+      "n_features": 122,
+      "acc_mean": 0.9908376963350788,
+      "acc_std": 0.0033370546554927,
+      "mcr_mean": 0.0091623036649214,
+      "f1_mean": 0.9901342368553168,
+      "f1_std": 0.0040450620036653,
+      "energy_mean": 19591.079999999987,
+      "energy_std": 0.0
+     }
+    ],
+    "knee_composition": {
+     "mean_fft_channels": 2.8,
+     "fft_energy_share": 0.8455555898303574,
+     "accelerometer_feature_share": 0.788888888888889
+    },
+    "onept_composition": {
+     "mean_fft_channels": 2.8,
+     "fft_energy_share": 0.8455555898303574,
+     "accelerometer_feature_share": 0.788888888888889
+    }
+   },
+   "B": {
+    "knee": {
+     "protocol": "B",
+     "method": "LR-RFE",
+     "fraction": 0.1,
+     "n_features": 12,
+     "acc_mean": 0.8358053900918494,
+     "acc_std": 0.061440729924889706,
+     "mcr_mean": 0.16419460990815066,
+     "f1_mean": 0.8218617264151973,
+     "f1_std": 0.06617296549968829,
+     "energy_mean": 5076.196,
+     "energy_std": 677.1324414248664
+    },
+    "onept": {
+     "protocol": "B",
+     "method": "LR-RFE",
+     "fraction": 0.2,
+     "n_features": 24,
+     "acc_mean": 0.8506118210534318,
+     "acc_std": 0.06955596687592586,
+     "mcr_mean": 0.14938817894656822,
+     "f1_mean": 0.840348453761629,
+     "f1_std": 0.07633914537513199,
+     "energy_mean": 6779.728,
+     "energy_std": 989.6697754907952
+    },
+    "full": {
+     "protocol": "B",
+     "method": "LR-RFE",
+     "fraction": 1.0,
+     "n_features": 122,
+     "acc_mean": 0.8096668891325909,
+     "acc_std": 0.10233707659039,
+     "mcr_mean": 0.1903331108674092,
+     "f1_mean": 0.7976722874699791,
+     "f1_std": 0.10921735529429305,
+     "energy_mean": 19591.079999999987,
+     "energy_std": 0.0
+    },
+    "best": {
+     "protocol": "B",
+     "method": "LR-RFE",
+     "fraction": 0.2,
+     "n_features": 24,
+     "acc_mean": 0.8506118210534318,
+     "acc_std": 0.06955596687592586,
+     "mcr_mean": 0.14938817894656822,
+     "f1_mean": 0.840348453761629,
+     "f1_std": 0.07633914537513199,
+     "energy_mean": 6779.728,
+     "energy_std": 989.6697754907952
+    },
+    "stable_features_knee": [
+     "acc_sma",
+     "accx_npeaks",
+     "accy_energy",
+     "accy_iqr",
+     "accy_median",
+     "accy_npeaks",
+     "accy_spectralmean",
+     "accz_fftmean",
+     "accz_mean",
+     "gyrox_spectralmean",
+     "gyroy_max",
+     "gyroy_spectralmean"
+    ],
+    "acc_min": 0.5160686645204888,
+    "acc_max": 0.8506118210534318,
+    "energy_saving_pct": 74.08924878056746,
+    "acc_drop_pts": -2.6138500959258515,
+    "table": [
+     {
+      "method": "LR-RFE",
+      "fraction": 0.05,
+      "n_features": 6,
+      "acc_mean": 0.8040161901125845,
+      "acc_std": 0.0767357528867141,
+      "mcr_mean": 0.1959838098874154,
+      "f1_mean": 0.7903288811950105,
+      "f1_std": 0.0848897796331366,
+      "energy_mean": 3492.542,
+      "energy_std": 710.0490390247705
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.1,
+      "n_features": 12,
+      "acc_mean": 0.8358053900918494,
+      "acc_std": 0.0614407299248897,
+      "mcr_mean": 0.1641946099081506,
+      "f1_mean": 0.8218617264151973,
+      "f1_std": 0.0661729654996882,
+      "energy_mean": 5076.196,
+      "energy_std": 677.1324414248664
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.2,
+      "n_features": 24,
+      "acc_mean": 0.8506118210534318,
+      "acc_std": 0.0695559668759258,
+      "mcr_mean": 0.1493881789465682,
+      "f1_mean": 0.840348453761629,
+      "f1_std": 0.0763391453751319,
+      "energy_mean": 6779.728,
+      "energy_std": 989.6697754907952
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.3,
+      "n_features": 37,
+      "acc_mean": 0.8501691686866062,
+      "acc_std": 0.0683828414352678,
+      "mcr_mean": 0.1498308313133937,
+      "f1_mean": 0.8431530825508267,
+      "f1_std": 0.0781033202886948,
+      "energy_mean": 9632.338,
+      "energy_std": 985.9408252374984
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.5,
+      "n_features": 61,
+      "acc_mean": 0.8352197171694697,
+      "acc_std": 0.0872142896446208,
+      "mcr_mean": 0.1647802828305301,
+      "f1_mean": 0.8290953538003321,
+      "f1_std": 0.0896369951631097,
+      "energy_mean": 12902.026000000002,
+      "energy_std": 298.813193701349
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 1.0,
+      "n_features": 122,
+      "acc_mean": 0.8096668891325909,
+      "acc_std": 0.10233707659039,
+      "mcr_mean": 0.1903331108674092,
+      "f1_mean": 0.7976722874699791,
+      "f1_std": 0.109217355294293,
+      "energy_mean": 19591.079999999987,
+      "energy_std": 0.0
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.05,
+      "n_features": 6,
+      "acc_mean": 0.5160686645204888,
+      "acc_std": 0.1197677917758456,
+      "mcr_mean": 0.4839313354795112,
+      "f1_mean": 0.4845053446880888,
+      "f1_std": 0.1159813102242386,
+      "energy_mean": 4493.376,
+      "energy_std": 595.0012413264365
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.1,
+      "n_features": 12,
+      "acc_mean": 0.6376275441703934,
+      "acc_std": 0.104350278453373,
+      "mcr_mean": 0.3623724558296066,
+      "f1_mean": 0.621734611012397,
+      "f1_std": 0.1163995917142631,
+      "energy_mean": 8140.188,
+      "energy_std": 779.4113448430162
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.2,
+      "n_features": 24,
+      "acc_mean": 0.7241209690775049,
+      "acc_std": 0.1097608393895533,
+      "mcr_mean": 0.2758790309224951,
+      "f1_mean": 0.7030331560559404,
+      "f1_std": 0.1346473907198078,
+      "energy_mean": 13471.392000000002,
+      "energy_std": 211.03567594129777
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.3,
+      "n_features": 37,
+      "acc_mean": 0.7666884123112587,
+      "acc_std": 0.1340741624205384,
+      "mcr_mean": 0.2333115876887412,
+      "f1_mean": 0.7483069592732916,
+      "f1_std": 0.1498734659849986,
+      "energy_mean": 14536.956,
+      "energy_std": 87.8861239331898
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.5,
+      "n_features": 61,
+      "acc_mean": 0.8124463770559999,
+      "acc_std": 0.1120466837912981,
+      "mcr_mean": 0.1875536229440002,
+      "f1_mean": 0.799732354851576,
+      "f1_std": 0.1228697892692035,
+      "energy_mean": 16221.016,
+      "energy_std": 368.9546589081107
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 1.0,
+      "n_features": 122,
+      "acc_mean": 0.8096668891325909,
+      "acc_std": 0.10233707659039,
+      "mcr_mean": 0.1903331108674092,
+      "f1_mean": 0.7976722874699791,
+      "f1_std": 0.109217355294293,
+      "energy_mean": 19591.079999999987,
+      "energy_std": 0.0
+     }
+    ],
+    "knee_composition": {
+     "mean_fft_channels": 3.4,
+     "fft_energy_share": 0.9349088627703251,
+     "accelerometer_feature_share": 0.7833333333333334
+    },
+    "onept_composition": {
+     "mean_fft_channels": 4.0,
+     "fft_energy_share": 0.8235287810182834,
+     "accelerometer_feature_share": 0.775
+    }
+   },
+   "sensitivity": [
+    {
+     "protocol": "A",
+     "scenario": "low (assumed = 0.15 uJ)",
+     "method": "LR-RFE",
+     "n_features": 18,
+     "acc_pct": 99.16230366492148,
+     "energy_uj": 4637.728
+    },
+    {
+     "protocol": "A",
+     "scenario": "base (as in energy_model.py)",
+     "method": "LR-RFE",
+     "n_features": 18,
+     "acc_pct": 99.16230366492148,
+     "energy_uj": 4637.764
+    },
+    {
+     "protocol": "A",
+     "scenario": "high (assumed = 409.81 uJ)",
+     "method": "LR-RFE",
+     "n_features": 18,
+     "acc_pct": 99.16230366492148,
+     "energy_uj": 4883.523999999999
+    },
+    {
+     "protocol": "B",
+     "scenario": "low (assumed = 0.15 uJ)",
+     "method": "LR-RFE",
+     "n_features": 12,
+     "acc_pct": 83.58053900918495,
+     "energy_uj": 5076.136
+    },
+    {
+     "protocol": "B",
+     "scenario": "base (as in energy_model.py)",
+     "method": "LR-RFE",
+     "n_features": 12,
+     "acc_pct": 83.58053900918495,
+     "energy_uj": 5076.196
+    },
+    {
+     "protocol": "B",
+     "scenario": "high (assumed = 409.81 uJ)",
+     "method": "LR-RFE",
+     "n_features": 12,
+     "acc_pct": 83.58053900918495,
+     "energy_uj": 5485.796
+    }
+   ]
+  },
+  "wharf": {
+   "info": {
+    "n_windows": 5736,
+    "n_features": 61,
+    "n_classes": 14,
+    "n_subjects": 17,
+    "class_counts": {
+     "Walk": 1294,
+     "Getup_bed": 561,
+     "Drink_glass": 540,
+     "Pour_water": 497,
+     "Eat_meat": 480,
+     "Climb_stairs": 479,
+     "Brush_teeth": 448,
+     "Comb_hair": 321,
+     "Standup_chair": 245,
+     "Sitdown_chair": 240,
+     "Use_telephone": 219,
+     "Descend_stairs": 176,
+     "Liedown_bed": 137,
+     "Eat_soup": 99
+    },
+    "subject_counts": {
+     "f1": 2807,
+     "m1": 580,
+     "f4": 387,
+     "m2": 370,
+     "f2": 243,
+     "m5": 217,
+     "m3": 215,
+     "m6": 211,
+     "m7": 192,
+     "m4": 165,
+     "f3": 147,
+     "f5": 53,
+     "m10": 46,
+     "m11": 40,
+     "m9": 36,
+     "f6": 15,
+     "m8": 12
+    }
+   },
+   "A": {
+    "knee": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 0.1,
+     "n_features": 6,
+     "acc_mean": 0.6794886693782685,
+     "acc_std": 0.031681225727160936,
+     "mcr_mean": 0.32051133062173154,
+     "f1_mean": 0.6078380338584345,
+     "f1_std": 0.0426361031267098,
+     "energy_mean": 2992.466,
+     "energy_std": 1093.1978097901588
+    },
+    "onept": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 0.5,
+     "n_features": 30,
+     "acc_mean": 0.7809413131900058,
+     "acc_std": 0.011214560758639643,
+     "mcr_mean": 0.21905868680999419,
+     "f1_mean": 0.7209137518831014,
+     "f1_std": 0.010840540100983582,
+     "energy_mean": 7383.360000000001,
+     "energy_std": 155.89465417389988
+    },
+    "full": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 1.0,
+     "n_features": 61,
+     "acc_mean": 0.7862870424171993,
+     "acc_std": 0.008128577345317143,
+     "mcr_mean": 0.21371295758280068,
+     "f1_mean": 0.722258652863237,
+     "f1_std": 0.005644626212532971,
+     "energy_mean": 9795.539999999997,
+     "energy_std": 0.0
+    },
+    "best": {
+     "protocol": "A",
+     "method": "LR-RFE",
+     "fraction": 0.8,
+     "n_features": 49,
+     "acc_mean": 0.7879140034863451,
+     "acc_std": 0.012209123410488453,
+     "mcr_mean": 0.21208599651365487,
+     "f1_mean": 0.7295534699978236,
+     "f1_std": 0.010716365414340562,
+     "energy_mean": 9375.918,
+     "energy_std": 232.97991130138146
+    },
+    "stable_features_knee": [
+     "accx_energy",
+     "accx_fftmean",
+     "accx_mean",
+     "accx_min",
+     "accy_fftenergy",
+     "accz_fftmean"
+    ],
+    "acc_min": 0.4694944799535154,
+    "acc_max": 0.7879140034863451,
+    "energy_saving_pct": 69.45072961776482,
+    "acc_drop_pts": 10.67983730389308,
+    "table": [
+     {
+      "method": "LR-RFE",
+      "fraction": 0.05,
+      "n_features": 3,
+      "acc_mean": 0.5508425334108077,
+      "acc_std": 0.0577721393196074,
+      "mcr_mean": 0.4491574665891923,
+      "f1_mean": 0.4707904706632891,
+      "f1_std": 0.0581958655482581,
+      "energy_mean": 917.332,
+      "energy_std": 674.9754904216893
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.1,
+      "n_features": 6,
+      "acc_mean": 0.6794886693782685,
+      "acc_std": 0.0316812257271609,
+      "mcr_mean": 0.3205113306217315,
+      "f1_mean": 0.6078380338584345,
+      "f1_std": 0.0426361031267098,
+      "energy_mean": 2992.466,
+      "energy_std": 1093.1978097901588
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.2,
+      "n_features": 12,
+      "acc_mean": 0.7436374201045903,
+      "acc_std": 0.010250355407879,
+      "mcr_mean": 0.2563625798954096,
+      "f1_mean": 0.6836753486433511,
+      "f1_std": 0.0086663667785448,
+      "energy_mean": 5699.15,
+      "energy_std": 332.6719125504889
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.3,
+      "n_features": 18,
+      "acc_mean": 0.7647879140034863,
+      "acc_std": 0.0116530648357098,
+      "mcr_mean": 0.2352120859965136,
+      "f1_mean": 0.7042702341087891,
+      "f1_std": 0.0144593862454279,
+      "energy_mean": 6262.368,
+      "energy_std": 178.19877811028877
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.5,
+      "n_features": 30,
+      "acc_mean": 0.7809413131900058,
+      "acc_std": 0.0112145607586396,
+      "mcr_mean": 0.2190586868099941,
+      "f1_mean": 0.7209137518831014,
+      "f1_std": 0.0108405401009835,
+      "energy_mean": 7383.360000000001,
+      "energy_std": 155.89465417389988
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 1.0,
+      "n_features": 61,
+      "acc_mean": 0.7862870424171993,
+      "acc_std": 0.0081285773453171,
+      "mcr_mean": 0.2137129575828006,
+      "f1_mean": 0.722258652863237,
+      "f1_std": 0.0056446262125329,
+      "energy_mean": 9795.539999999995,
+      "energy_std": 0.0
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.05,
+      "n_features": 3,
+      "acc_mean": 0.4694944799535154,
+      "acc_std": 0.0085001387788075,
+      "mcr_mean": 0.5305055200464845,
+      "f1_mean": 0.356302044528746,
+      "f1_std": 0.0038952611791687,
+      "energy_mean": 2629.04,
+      "energy_std": 0.0
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.1,
+      "n_features": 6,
+      "acc_mean": 0.5414294015107496,
+      "acc_std": 0.00912648836388,
+      "mcr_mean": 0.4585705984892504,
+      "f1_mean": 0.4562065810084094,
+      "f1_std": 0.0089151390004985,
+      "energy_mean": 6657.6900000000005,
+      "energy_std": 0.0
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.2,
+      "n_features": 12,
+      "acc_mean": 0.7230679837303893,
+      "acc_std": 0.0171515347154451,
+      "mcr_mean": 0.2769320162696106,
+      "f1_mean": 0.6549275297536867,
+      "f1_std": 0.0224693549841344,
+      "energy_mean": 7429.338000000001,
+      "energy_std": 0.0268328157298205
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.3,
+      "n_features": 18,
+      "acc_mean": 0.7503776873910517,
+      "acc_std": 0.0133807341826429,
+      "mcr_mean": 0.2496223126089483,
+      "f1_mean": 0.6856473891018253,
+      "f1_std": 0.0122660940097513,
+      "energy_mean": 7876.606,
+      "energy_std": 83.5222163858218
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.5,
+      "n_features": 30,
+      "acc_mean": 0.7639744334689134,
+      "acc_std": 0.0166663262217772,
+      "mcr_mean": 0.2360255665310865,
+      "f1_mean": 0.7036309674684234,
+      "f1_std": 0.0179875562660116,
+      "energy_mean": 8543.367999999999,
+      "energy_std": 129.30562814510364
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 1.0,
+      "n_features": 61,
+      "acc_mean": 0.7862870424171993,
+      "acc_std": 0.0081285773453171,
+      "mcr_mean": 0.2137129575828006,
+      "f1_mean": 0.722258652863237,
+      "f1_std": 0.0056446262125329,
+      "energy_mean": 9795.539999999995,
+      "energy_std": 0.0
+     }
+    ],
+    "knee_composition": {
+     "mean_fft_channels": 1.8,
+     "fft_energy_share": 0.8178906982317542,
+     "accelerometer_feature_share": 1.0
+    },
+    "onept_composition": {
+     "mean_fft_channels": 3.0,
+     "fft_energy_share": 0.5688924355801243,
+     "accelerometer_feature_share": 1.0
+    }
+   },
+   "B": {
+    "knee": {
+     "protocol": "B",
+     "method": "LR-RFE",
+     "fraction": 0.15,
+     "n_features": 9,
+     "acc_mean": 0.507227567992646,
+     "acc_std": 0.056618260911203144,
+     "mcr_mean": 0.492772432007354,
+     "f1_mean": 0.3280172920384019,
+     "f1_std": 0.06592164286306021,
+     "energy_mean": 4407.568,
+     "energy_std": 957.1000370232989
+    },
+    "onept": {
+     "protocol": "B",
+     "method": "LR-RFE",
+     "fraction": 0.5,
+     "n_features": 30,
+     "acc_mean": 0.5683647674761919,
+     "acc_std": 0.07487097020484505,
+     "mcr_mean": 0.4316352325238081,
+     "f1_mean": 0.3795385584018166,
+     "f1_std": 0.08172907968587974,
+     "energy_mean": 7225.4400000000005,
+     "energy_std": 184.46219300984117
+    },
+    "full": {
+     "protocol": "B",
+     "method": "LR-RFE",
+     "fraction": 1.0,
+     "n_features": 61,
+     "acc_mean": 0.5754440107330271,
+     "acc_std": 0.07571568455343346,
+     "mcr_mean": 0.4245559892669729,
+     "f1_mean": 0.3807120356459152,
+     "f1_std": 0.07414808535620299,
+     "energy_mean": 9795.539999999997,
+     "energy_std": 0.0
+    },
+    "best": {
+     "protocol": "B",
+     "method": "SFM-RidgeCV",
+     "fraction": 0.9,
+     "n_features": 55,
+     "acc_mean": 0.575747624281318,
+     "acc_std": 0.0779231921188398,
+     "mcr_mean": 0.424252375718682,
+     "f1_mean": 0.3829578589134671,
+     "f1_std": 0.07524226825323448,
+     "energy_mean": 9794.635999999999,
+     "energy_std": 0.008944271909855445
+    },
+    "stable_features_knee": [
+     "accx_energy",
+     "accx_fftmean",
+     "accx_mean",
+     "accx_min",
+     "accx_rms",
+     "accy_fftenergy",
+     "accy_fftstd",
+     "accy_rms",
+     "accz_fftmean"
+    ],
+    "acc_min": 0.326203579114988,
+    "acc_max": 0.575747624281318,
+    "energy_saving_pct": 55.0043387092493,
+    "acc_drop_pts": 6.821644274038108,
+    "table": [
+     {
+      "method": "LR-RFE",
+      "fraction": 0.05,
+      "n_features": 3,
+      "acc_mean": 0.3684285314935743,
+      "acc_std": 0.0897026192529068,
+      "mcr_mean": 0.6315714685064256,
+      "f1_mean": 0.2093906468200588,
+      "f1_std": 0.0255188683696501,
+      "energy_mean": 1351.374,
+      "energy_std": 1018.9755769546196
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.1,
+      "n_features": 6,
+      "acc_mean": 0.4602420969548821,
+      "acc_std": 0.0955514601863446,
+      "mcr_mean": 0.5397579030451178,
+      "f1_mean": 0.2934645755985939,
+      "f1_std": 0.0641434087450874,
+      "energy_mean": 2586.734,
+      "energy_std": 1387.814102493558
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.2,
+      "n_features": 12,
+      "acc_mean": 0.5209641379396298,
+      "acc_std": 0.0553049796716245,
+      "mcr_mean": 0.4790358620603702,
+      "f1_mean": 0.3459992529597051,
+      "f1_std": 0.0628459106447562,
+      "energy_mean": 5367.81,
+      "energy_std": 710.4061577365444
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.3,
+      "n_features": 18,
+      "acc_mean": 0.5626968518526132,
+      "acc_std": 0.0733575111962894,
+      "mcr_mean": 0.4373031481473868,
+      "f1_mean": 0.3888395312011884,
+      "f1_std": 0.0755730647921421,
+      "energy_mean": 6218.2,
+      "energy_std": 409.1987123024705
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 0.5,
+      "n_features": 30,
+      "acc_mean": 0.5683647674761919,
+      "acc_std": 0.074870970204845,
+      "mcr_mean": 0.4316352325238081,
+      "f1_mean": 0.3795385584018166,
+      "f1_std": 0.0817290796858797,
+      "energy_mean": 7225.44,
+      "energy_std": 184.4621930098412
+     },
+     {
+      "method": "LR-RFE",
+      "fraction": 1.0,
+      "n_features": 61,
+      "acc_mean": 0.5754440107330271,
+      "acc_std": 0.0757156845534334,
+      "mcr_mean": 0.4245559892669729,
+      "f1_mean": 0.3807120356459152,
+      "f1_std": 0.0741480853562029,
+      "energy_mean": 9795.539999999995,
+      "energy_std": 0.0
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.05,
+      "n_features": 3,
+      "acc_mean": 0.326203579114988,
+      "acc_std": 0.0428662291912642,
+      "mcr_mean": 0.6737964208850119,
+      "f1_mean": 0.1727495389341787,
+      "f1_std": 0.0285534177840356,
+      "energy_mean": 2629.04,
+      "energy_std": 0.0
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.1,
+      "n_features": 6,
+      "acc_mean": 0.3612940693003694,
+      "acc_std": 0.0600513246314773,
+      "mcr_mean": 0.6387059306996307,
+      "f1_mean": 0.1957344525250149,
+      "f1_std": 0.0455595716190726,
+      "energy_mean": 6372.9,
+      "energy_std": 636.8097993121655
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.2,
+      "n_features": 12,
+      "acc_mean": 0.5139337599584385,
+      "acc_std": 0.0585941302552946,
+      "mcr_mean": 0.4860662400415615,
+      "f1_mean": 0.3276833124998141,
+      "f1_std": 0.0728791079452044,
+      "energy_mean": 7429.314000000001,
+      "energy_std": 0.0328633534499894
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.3,
+      "n_features": 18,
+      "acc_mean": 0.5388720252310384,
+      "acc_std": 0.0681818140163202,
+      "mcr_mean": 0.4611279747689616,
+      "f1_mean": 0.3600001577286574,
+      "f1_std": 0.0884432131775954,
+      "energy_mean": 7876.626000000001,
+      "energy_std": 83.53134699021679
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 0.5,
+      "n_features": 30,
+      "acc_mean": 0.5587358338463031,
+      "acc_std": 0.0753174844427341,
+      "mcr_mean": 0.4412641661536969,
+      "f1_mean": 0.3632878517519854,
+      "f1_std": 0.0847730962134511,
+      "energy_mean": 8467.764,
+      "energy_std": 101.14240124695505
+     },
+     {
+      "method": "SFM-RidgeCV",
+      "fraction": 1.0,
+      "n_features": 61,
+      "acc_mean": 0.5754440107330271,
+      "acc_std": 0.0757156845534334,
+      "mcr_mean": 0.4245559892669729,
+      "f1_mean": 0.3807120356459152,
+      "f1_std": 0.0741480853562029,
+      "energy_mean": 9795.539999999995,
+      "energy_std": 0.0
+     }
+    ],
+    "knee_composition": {
+     "mean_fft_channels": 2.4,
+     "fft_energy_share": 0.764782035651634,
+     "accelerometer_feature_share": 1.0
+    },
+    "onept_composition": {
+     "mean_fft_channels": 3.0,
+     "fft_energy_share": 0.5814274698709545,
+     "accelerometer_feature_share": 1.0
+    }
+   },
+   "sensitivity": [
+    {
+     "protocol": "A",
+     "scenario": "low (assumed = 0.15 uJ)",
+     "method": "LR-RFE",
+     "n_features": 6,
+     "acc_pct": 67.94886693782685,
+     "energy_uj": 2828.53
+    },
+    {
+     "protocol": "A",
+     "scenario": "base (as in energy_model.py)",
+     "method": "LR-RFE",
+     "n_features": 6,
+     "acc_pct": 67.94886693782685,
+     "energy_uj": 2992.466
+    },
+    {
+     "protocol": "A",
+     "scenario": "high (assumed = 409.81 uJ)",
+     "method": "LR-RFE",
+     "n_features": 6,
+     "acc_pct": 67.94886693782685,
+     "energy_uj": 3729.782
+    },
+    {
+     "protocol": "B",
+     "scenario": "low (assumed = 0.15 uJ)",
+     "method": "LR-RFE",
+     "n_features": 9,
+     "acc_pct": 50.7227567992646,
+     "energy_uj": 4161.664
+    },
+    {
+     "protocol": "B",
+     "scenario": "base (as in energy_model.py)",
+     "method": "LR-RFE",
+     "n_features": 9,
+     "acc_pct": 50.7227567992646,
+     "energy_uj": 4407.568
+    },
+    {
+     "protocol": "B",
+     "scenario": "high (assumed = 409.81 uJ)",
+     "method": "LR-RFE",
+     "n_features": 9,
+     "acc_pct": 50.7227567992646,
+     "energy_uj": 5390.643999999999
+    }
+   ]
+  }
+ }
+}

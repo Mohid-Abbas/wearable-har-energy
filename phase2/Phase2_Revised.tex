@@ -1,0 +1,245 @@
+\documentclass[10pt,letterpaper]{proc}
+\usepackage[hmargin=0.76in,vmargin=0.68in,includefoot,footskip=0.35in]{geometry}
+\usepackage{amsmath,booktabs,graphicx}
+\usepackage[hidelinks]{hyperref}
+\setlength{\columnsep}{0.26in}
+\setlength{\emergencystretch}{1.5em}
+\pagestyle{plain}
+\setcounter{dbltopnumber}{4}
+\renewcommand{\dbltopfraction}{0.84}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\dblfloatpagefraction}{0.72}
+\title{Feature Selection Under a Fixed Energy Budget\\for Wrist-Worn Activity Recognition}
+\author{Mohid Abbas \quad and \quad Arsal Butt\\[3pt]
+\normalsize Machine Learning (AI-3002), Group 09, Fall 2026}
+\date{}
+\begin{document}
+\twocolumn[{\centering
+{\LARGE\bfseries Feature Selection Under a Fixed Energy Budget\\[2pt]for Wrist-Worn Activity Recognition\par}
+\vspace{8pt}{\large Mohid Abbas \quad and \quad Arsal Butt\par}
+{\small Machine Learning (AI-3002), Group 09, Fall 2026\par}\vspace{12pt}}]
+\begin{abstract}
+How much recognition accuracy can a wrist-worn activity classifier retain when it has a fixed feature-extraction budget? We select features by maximizing the sum of ridge scores from the training data, subject to a per-window energy cap. The optimizer charges for the fast Fourier transform (FFT) once per sensor axis, allowing several features to use the same spectrum. We compare it with a budget-aware rank scan, an optimizer that charges for each spectral feature separately, and a random forest trained on all features. We test three budgets on MHEALTH and WHARF, holding out entire participants. At 500 $\mu$J per window, all three budgeted methods select the same time-domain features in each fold. Their mean accuracies are 81.86\% on MHEALTH and 57.47\% on WHARF, compared with 80.97\% and 57.54\% for the full models. Mean modeled extraction costs are 418 and 414 $\mu$J, respectively. At 3,000 $\mu$J, sharing the FFT charge changes the optimizer's choices in two of the ten folds. Higher ridge scores yield uneven gains in recognition, while inexpensive time-domain features retain nearly all of the full models' mean accuracy.
+\end{abstract}
+
+\noindent\textbf{Keywords.} Wearable sensing, human activity recognition, feature selection, energy budgets, cross-participant validation.
+
+\section{Introduction}
+
+Two features calculated from the same wrist-acceleration spectrum can share most of the work. The first feature requires a Fourier transform, while the second can reuse the spectrum and calculate its own statistic. Counting features gives the two choices equal weight. An energy budget can account for how much each feature actually adds to the modeled extraction cost.
+
+Peretti, Contoli and Lattanzi \cite{base} measured feature costs on an ESP32 and examined how accuracy and energy varied along a feature ranking. In Phase 1 \cite{phaseone}, we applied their approach to two other wrist datasets and accounted for FFT reuse when pricing subsets we had already selected. In Phase 2, we apply the same cost rule during selection. We test which features it changes, how the resulting classifiers perform on new wearers, and whether the selected subsets still fit when a transform costs more than expected.
+
+\section{Related work and research questions}
+
+The base study \cite{base} trains a random forest after selecting features with either logistic-regression recursive feature elimination (LR-RFE) or a ridge-based method. The authors report that 20--25 features offer a favorable trade-off in their settings. Their measurements also let us start from a fixed energy cap and search for features that fit together. A sweep over a ranking considers only the subsets along that ranking, so it can miss affordable combinations.
+
+Xu, Weinberger and Chapelle \cite{miser} account for feature-extraction cost during stage-wise learning under a test-time budget. We keep the classifier fixed across methods and use the same selected features for every window in a fold. That design lets us compare feature choices directly, at the expense of adapting the budget to difficult windows. Contoli, Peretti and Lattanzi \cite{window} study both window length and feature count. We keep segmentation fixed within each dataset because changing the window would change both the input features and the cost of processing a window.
+
+Dehghani et al. \cite{overlap} show how overlapping windows and participant-dependent validation affect activity-recognition comparisons. The random-window splits in Phase 1 could put related windows in both training and test sets. We use the participant-disjoint protocol throughout Phase 2 so that each test fold represents new wearers. The resulting number of independent test participants is much smaller than the number of windows.
+
+\subsection{Questions and comparison design}
+
+\textbf{RQ1.} How much recognition performance do the budgeted subsets retain compared with a forest trained on all features? The full model provides an accuracy reference and exceeds all three budgets on both datasets.
+
+\textbf{RQ2.} At the same budget, does maximizing the total ridge score improve recognition over scanning the ranking and keeping each affordable feature? Both methods use the same scores and account for FFT reuse.
+
+\textbf{RQ3.} How often does charging for one FFT per axis change which features the optimizer selects? In the comparison method, the optimizer charges for a separate FFT for every spectral feature. For the reported extraction cost, we price both selected subsets using the shared rule.
+
+\begin{table*}[t]\centering\caption{Experimental arms. The two optimizers have identical inputs and training targets.}\label{tab:t1}
+
+\small\begin{tabular}{@{}lll@{}}\toprule
+
+Arm & Decision at training time & Reported extraction cost \\
+
+\midrule
+
+Full & Retain every feature & Shared per channel \\
+
+Rank scan & Accept affordable features in score order & Shared per channel \\
+
+Separate FFT & Maximize score with repeated FFT fees & Shared per channel \\
+
+Shared FFT & Maximize score with one FFT fee per axis & Shared per channel \\
+
+\bottomrule\end{tabular}\end{table*}
+
+In optimization terms, this is a setup-cost knapsack. Comparing the two optimizers isolates the effect of pricing FFT reuse for these features, energy estimates and held-out participants.
+
+\section{Proposed method}
+
+Let $x_j$ indicate whether we select feature $j$, and let $z_c$ indicate whether we compute an FFT on sensor axis $c$. Each feature adds an extraction cost $e_j$. A spectral feature can be selected only if its axis has an FFT, which costs $F=1{,}399.61$ $\mu$J per axis. We maximize the total ridge score subject to the per-window budget $B$.
+
+\begin{align}
+\max_{\mathbf{x},\mathbf{z}}\quad & \sum_j s_j x_j \label{eq:objective}\\
+\text{subject to}\quad & \sum_j e_j x_j + F\sum_c z_c \leq B,\\
+ & x_j \leq z_{c(j)} \quad (j\in\mathcal{S}),\\
+ & x_j,z_c\in\{0,1\}.\nonumber
+\end{align}
+Here $\mathcal{S}$ indexes spectral features and $c(j)$ is the sensor axis used by feature $j$.
+
+To calculate $s_j$, we fit a ridge classifier on standardized windows from the outer training fold and take the largest absolute coefficient for feature $j$ across the activity classes. We keep the Phase 1 grid of ten logarithmically spaced regularization strengths from 0.001 to 1,000. RidgeClassifierCV chooses the strength using its default leave-one-out procedure within the training fold. We choose the features and fit the forest before evaluating on the held-out participants.
+
+\subsection{Why a shared setup charge changes feasibility}
+
+After the FFT, the spectral mean frequency costs 0.15 $\mu$J and the spectral growth factor costs 10.32 $\mu$J in the Phase 1 model. On the same axis, the pair costs 1,410.08 $\mu$J with one transform and 2,809.69 $\mu$J with two. At a 1,500 $\mu$J cap, reuse makes the pair affordable. The optimizer will still choose it only if it improves on the other feasible combinations of features.
+
+\begin{table*}[t]\centering\caption{Representative operations in the cost model. All values are $\mu$J per window.}\label{tab:t2}
+
+\small\begin{tabular}{@{}lll@{}}\toprule
+
+Component & Increment & Interpretation \\
+
+\midrule
+
+Axis mean / min / max & 0.21 / 0.19 / 0.19 & Per selected statistic \\
+
+Median / interquartile range & 152.66 / 119.32 & Per selected statistic \\
+
+Standard deviation / RMS & 409.81 / 385.47 & Per selected statistic \\
+
+Transform & 1,399.61 & Once per active spectral axis \\
+
+FFT mean / std / peaks / energy & 0.21 / 409.81 / 0.15 / 0.15 & Four Phase 1 proxy charges \\
+
+\bottomrule\end{tabular}\end{table*}
+
+\subsection{Fit and evaluation procedure}
+
+We fit the scaler and ridge model once per training fold. At each budget, we solve the binary program with SciPy MILP and set the relative optimality gap to zero. The separate-FFT optimizer adds $F$ to the cost of every spectral feature and omits the axis variables. The rank scan goes through the full list in descending score order, skipping features that score zero or would exceed the remaining budget. For each subset, we put the selected columns in their original order, fit a 100-tree random forest, and predict the outer test windows. If methods select the same columns within a fold, we reuse the fitted forest.
+
+The objective adds scores feature by feature, so correlated inputs can both score highly even if they carry similar information. The forest can also use interactions that the ridge scores miss. Solving the optimization problem gives the highest feasible ridge score within solver tolerances. We use predictions on the held-out wearers to see how well that choice works for recognition.
+
+\section{Datasets and evaluation protocol}
+
+MHEALTH \cite{mhealth,droid,openframe} records movement at several body locations. We use the accelerometer and gyroscope on the right lower arm, as in Phase 1. We discard null labels and slide the window in half-window steps within each uninterrupted segment of a single activity. WHARF \cite{wharf} records short trials with one wrist accelerometer. We map its 6-bit readings linearly to $\pm$1.5 g and segment each trial separately. Phase 1 excluded 39 WHARF recordings because they were shorter than a full window.
+
+\begin{table}[t]\centering\caption{Analysis populations after Phase 1 preprocessing.}\label{tab:t3}
+
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}lll@{}}\toprule
+
+Property & MHEALTH & WHARF \\
+
+\midrule
+
+Windows / people / labels & 2,544 / 10 / 12 & 5,736 / 17 / 14 \\
+
+Window / step (samples) & 256 / 128 & 128 / 64 \\
+
+Axes / derived features & 6 / 122 & 3 / 61 \\
+
+Largest participant & 264 windows (10.4\%) & 2,807 windows (48.9\%) \\
+
+Least frequent activity & Jumping (70) & Eat soup (99) \\
+
+\bottomrule\end{tabular}}\end{table}
+
+For each axis, the saved feature tables contain 12 time-domain features and eight spectral statistics. We also calculate signal magnitude area once per three-axis sensor. Time-domain features include extrema, interquartile range, a lag-one product statistic, an AR(1) coefficient, a count of strict local maxima and RMS. For spectral features, we center the signal before taking the FFT and use the magnitude spectrum. Phase 2 selects columns from the saved tables and estimates what those features would cost to extract at inference time.
+
+\subsection{Budget grid and validation}
+
+We use the same three budgets for both datasets. At 500 $\mu$J, no FFT fits. At 1,500 $\mu$J, one FFT fits and leaves 100.39 $\mu$J for other operations. At 3,000 $\mu$J, the budget can cover two FFTs. The base study measured costs for windows of 256 samples \cite{base}. We apply those same costs to WHARF's 128-sample windows as a modeling assumption.
+
+We use five unshuffled GroupKFold splits for each dataset, grouping windows by participant ID. Each fold trains and tests on different people. We fit each forest with 100 trees, two worker jobs and the fold index (0--4) as the random seed. The other forest parameters use the scikit-learn defaults. We run the analysis on CPU with Python 3.12.16, scikit-learn 1.8.0 and SciPy 1.17.0.
+
+\subsection{Metrics and denominators}
+
+We calculate accuracy and macro-F1 on each test fold and give the five folds equal weight. For macro-F1, we give every activity in the dataset equal weight and assign zero when a class score is undefined. This matters on WHARF, where some folds lack certain activities. Phase 1 averaged over observed or predicted labels. Phase 2 uses a fixed label set for all methods on a dataset. We pool test-window predictions separately to describe recall for individual activities.
+
+We calculate the extraction cost of each selected subset, then report savings relative to the full feature set using the mean fold cost. To see how sensitive the selections are to the assumed FFT price, we reprice the same subsets with a 25\% higher transform charge. We hold the other operation costs fixed and count how often the new cost exceeds the cap.
+
+\section{Recognition under a fixed budget}
+
+Every budgeted subset fit its nominal cap in all five folds of both datasets. The full feature sets cost an estimated 19,591 $\mu$J on MHEALTH and 9,796 $\mu$J on WHARF. At the lowest cap, the classifiers used 48 features on MHEALTH and 26 on WHARF at mean costs of 417.94 and 414.10 $\mu$J. This represents estimated extraction savings of 97.87\% and 95.77\%, respectively. Using the unrounded means, accuracy was 0.89 percentage points higher than the full model on MHEALTH and 0.08 points lower on WHARF. Table~\ref{tab:t4} compares all methods, and Figure~\ref{fig:budget} shows how macro-F1 varies with the budget.
+
+\begin{table*}[t]\centering\caption{Five-fold means by budget and arm. Accuracy and fixed-label macro-F1 are percentages. Cost is mean realized model cost in $\mu$J/window, rounded to the nearest integer.}\label{tab:t4}
+
+\small\begin{tabular}{@{}llrrrrrr@{}}\toprule
+
+& & \multicolumn{3}{c}{MHEALTH} & \multicolumn{3}{c}{WHARF}\\ \cmidrule(lr){3-5}\cmidrule(l){6-8}
+
+Cap ($\mu$J) & Arm & Acc. & F1 & Cost & Acc. & F1 & Cost \\
+
+\midrule
+
+Open & Full & 80.97 & 79.77 & 19,591 & 57.54 & 36.70 & 9,796 \\
+
+500 & Rank scan & 81.86 & 80.62 & 418 & 57.47 & 37.52 & 414 \\
+
+500 & Separate FFT & 81.86 & 80.62 & 418 & 57.47 & 37.52 & 414 \\
+
+500 & Shared FFT & 81.86 & 80.62 & 418 & 57.47 & 37.52 & 414 \\
+
+1500 & Rank scan & 82.21 & 80.58 & 1,419 & 57.55 & 37.37 & 1,405 \\
+
+1500 & Separate FFT & 81.52 & 80.67 & 1,476 & 57.50 & 37.37 & 1,424 \\
+
+1500 & Shared FFT & 81.52 & 80.67 & 1,476 & 57.50 & 37.37 & 1,424 \\
+
+3000 & Rank scan & 82.73 & 82.05 & 2,950 & 57.12 & 36.83 & 2,985 \\
+
+3000 & Separate FFT & 80.33 & 79.17 & 2,976 & 56.67 & 36.50 & 2,934 \\
+
+3000 & Shared FFT & 80.69 & 79.54 & 2,968 & 56.65 & 36.77 & 2,944 \\
+
+\bottomrule\end{tabular}\end{table*}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{figures/budget.pdf}
+\caption{Mean macro-F1 by nominal extraction budget. Each point gives equal weight to the five held-out folds. The horizontal line is the unrestricted model. The vertical scales differ between datasets.}\label{fig:budget}\end{figure*}
+
+On MHEALTH, the rank scan reaches its highest mean macro-F1 of 82.05\% at 3,000 $\mu$J. Over the range from 500 to 3,000 $\mu$J, the shared optimizer raises its mean training score from 55.89 to 80.43, but its mean test macro-F1 falls from 80.62\% to 79.54\%. On WHARF, the budgeted methods are within 1.03 macro-F1 points of one another. The spread across test folds is much wider. At 500 $\mu$J, shared-cost macro-F1 ranges from 67.85\% to 90.69\% on MHEALTH and from 28.63\% to 50.34\% on WHARF.
+
+At 500 $\mu$J, all three methods pick the same time-domain features within each fold. The rank scan therefore achieves the same modeled energy savings and test performance as the two optimizers at this budget.
+
+\section{What the optimizer changed}
+
+At 1,500 $\mu$J, the rank scan selects features that require one FFT in every MHEALTH fold. Both optimizers pick only time-domain features at this cap on both datasets. At 3,000 $\mu$J, the shared and separate optimizers choose different features in one fold per dataset, where sharing makes additional spectral statistics affordable. The shared method improves macro-F1 over the separate optimizer in both affected folds. The other eight pairs have identical predictions, so the gains are smaller in the five-fold means. Figure~\ref{fig:paired} and Table~\ref{tab:t5} show the paired results.
+
+\begin{table}[t]\centering\caption{Macro-F1 (\%) on the two folds where transform sharing changes the subset at 3,000 $\mu$J. The other eight paired comparisons have identical predictions.}\label{tab:t5}
+
+\resizebox{\columnwidth}{!}{\begin{tabular}{@{}llll@{}}\toprule
+
+Dataset / test participants & Rank scan & Separate FFT & Shared FFT \\
+
+\midrule
+
+MHEALTH / S03 S08 & 79.97 & 75.90 & 77.76 \\
+
+WHARF / f3 m2 m3 & 47.79 & 46.47 & 47.79 \\
+
+\bottomrule\end{tabular}}\end{table}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{figures/paired.pdf}
+\caption{Paired macro-F1 differences at 3,000~$\mu$J. Positive values favor Shared FFT. Fold numbers run from 1 to 5 in the figure and from 0 to 4 in the supplied results.}\label{fig:paired}\end{figure*}
+
+\subsection{Sensitivity to transform cost}
+
+Raising the FFT cost by 25\% pushes all five MHEALTH rank-scan subsets over the 1,500 $\mu$J cap. Every subset chosen by the shared optimizer still fits. At 3,000 $\mu$J, the higher price pushes all ten rank-scan subsets over budget and two of the shared optimizer's subsets over budget. The most expensive repriced shared subsets reach 3,303 $\mu$J on MHEALTH and 3,334 $\mu$J on WHARF. The cost increase is proportional to the number of FFTs, so time-domain-only subsets keep their original costs.
+
+\subsection{Activity-level errors}
+
+Figure~\ref{fig:recall} shows which activities the shared-cost subset recognizes at 500 $\mu$J. In the pooled MHEALTH predictions, the model correctly identifies every standing and cycling window, while jogging recall is 56.5\%. On WHARF, recall reaches 80.6\% for walking and 85.0\% for tooth brushing. Recall is zero for both eating meat and eating soup. A device intended to recognize eating would need to be evaluated on those activities specifically.
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.95\textwidth]{figures/activities.pdf}
+\caption{Per-activity recall for the shared-cost selector at 500~$\mu$J, pooled across test folds. Each test window contributes once.}\label{fig:recall}\end{figure*}
+
+
+
+\subsection{Comparison with the base study and Phase 1}
+
+The base study reported 73.56--87.44\% accuracy and 2,340.945--3,759.270 $\mu$J at its preferred operating points \cite{base}. Its activities, device, signals and validation protocol differ from ours, so those figures provide context. On MHEALTH, the Phase 1 participant-disjoint LR-RFE model averaged 83.58\% accuracy at 5,076 $\mu$J with 12 features. At the 500 $\mu$J cap in Phase 2, 48 cheaper features yield 81.86\% accuracy with a mean cost of 418 $\mu$J. On WHARF, the Phase 1 six-feature LR-RFE model averaged 46.0\% accuracy at 2,587 $\mu$J. The Phase 2 time-domain subset uses 26 features and averages 57.47\% accuracy at 414 $\mu$J. The Phase 1 results used different budgets from Phase 2. Table~\ref{tab:t4} compares methods at the same budgets.
+
+\section{Limitations and conclusion}
+
+The main uncertainty is how the modeled operation costs translate to energy on a wearable. We take costs measured on one embedded platform and use proxy values for four spectral statistics. The model covers feature extraction only, leaving out sampling, sensor power, memory traffic, classifier inference and idle current. Overlapping windows could also share computations, and different implementations of the same statistic can use different amounts of energy. Estimating battery life would require measuring the complete system.
+
+One WHARF participant accounts for almost half the windows, and some activities occur in few test groups. Averaging the folds equally limits the influence of the largest test fold compared with pooling all its windows into one accuracy score. Across folds, the training sets share participants, so we treat the fold ranges as descriptive. The small differences in mean accuracy should be read in that context. More participants, independent recordings and repeated forest seeds would help determine whether the differences persist.
+
+The linear ridge score makes the selection problem easier to solve, but the MHEALTH result at 3,000 $\mu$J shows that a higher score can come with lower forest performance. A follow-up could compare feasible subsets using macro-F1 on an inner split by participant, then evaluate the chosen subset on the original outer folds. Measuring a time-domain subset and a subset that uses one FFT at both window lengths would test how well the largest cost in the model transfers to hardware.
+
+At the lowest budget, a rank scan selected the same inexpensive time-domain features as both optimizers and retained nearly the full models' mean accuracy. At the highest budget, sharing the cost of an FFT made new combinations possible in two folds. The rank scan still had higher mean macro-F1 on both datasets at that budget. A fixed energy cap helps identify which features are affordable, and the held-out results show how well those features generalize to new wearers.
+\small\bibliographystyle{unsrt}\bibliography{references}
+\end{document}

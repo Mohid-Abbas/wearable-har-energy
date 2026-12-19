@@ -1,0 +1,9 @@
+Metric,Base paper (reported),MHEALTH / A,MHEALTH / B,WHARF / A,WHARF / B
+Accuracy range over the whole sweep,n/a (paper reports only the best trade-off),74.63% - 99.58%,51.61% - 85.06%,46.95% - 78.79%,32.62% - 57.57%
+Accuracy at best trade-off,73.56% - 87.44% (range over its datasets),99.16%,83.58%,67.95%,50.72%
+Best trade-off: #features (fraction) [method],20-25,18 (15%) [LR-RFE],12 (10%) [LR-RFE],6 (10%) [LR-RFE],9 (15%) [LR-RFE]
+Energy at best trade-off,"2340.945 - 3759.270 uJ (measured, ESP32)",4637.8 uJ,5076.2 uJ,2992.5 uJ,4407.6 uJ
+Energy with all features,n/a,19591.1 uJ,19591.1 uJ,9795.5 uJ,9795.5 uJ
+Energy saved vs. all features,n/a,76.3%,74.1%,69.5%,55.0%
+Accuracy lost vs. all features (LR-RFE),n/a,-0.08 pts,-2.61 pts,10.68 pts,6.82 pts
+"1-point rule: #features, accuracy, energy",n/a,"18 feats, 99.16%, 4637.8 uJ","24 feats, 85.06%, 6779.7 uJ","30 feats, 78.09%, 7383.4 uJ","30 feats, 56.84%, 7225.4 uJ"

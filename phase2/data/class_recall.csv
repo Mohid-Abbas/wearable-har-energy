@@ -1,0 +1,261 @@
+dataset,method,budget,activity,recall
+mhealth,Full,0,ArmsElevation,0.9768518518518519
+mhealth,Full,0,Crouching,0.6712962962962963
+mhealth,Full,0,Cycling,1.0
+mhealth,Full,0,Jogging,0.5391304347826087
+mhealth,Full,0,Jumping,0.6142857142857143
+mhealth,Full,0,Lying,0.9
+mhealth,Full,0,Running,0.8173913043478261
+mhealth,Full,0,Sitting,0.9
+mhealth,Full,0,Stairs,0.8303571428571429
+mhealth,Full,0,Standing,0.908695652173913
+mhealth,Full,0,WaistBends,0.6057692307692307
+mhealth,Full,0,Walking,0.8
+mhealth,Rank scan,500,ArmsElevation,0.9861111111111112
+mhealth,Rank scan,500,Crouching,0.625
+mhealth,Rank scan,500,Cycling,1.0
+mhealth,Rank scan,500,Jogging,0.5652173913043478
+mhealth,Rank scan,500,Jumping,0.7714285714285715
+mhealth,Rank scan,500,Lying,0.9
+mhealth,Rank scan,500,Running,0.7913043478260869
+mhealth,Rank scan,500,Sitting,0.9
+mhealth,Rank scan,500,Stairs,0.8482142857142857
+mhealth,Rank scan,500,Standing,1.0
+mhealth,Rank scan,500,WaistBends,0.5865384615384616
+mhealth,Rank scan,500,Walking,0.7956521739130434
+mhealth,Rank scan,1500,ArmsElevation,1.0
+mhealth,Rank scan,1500,Crouching,0.6527777777777778
+mhealth,Rank scan,1500,Cycling,1.0
+mhealth,Rank scan,1500,Jogging,0.6391304347826087
+mhealth,Rank scan,1500,Jumping,0.6
+mhealth,Rank scan,1500,Lying,0.9
+mhealth,Rank scan,1500,Running,0.8043478260869565
+mhealth,Rank scan,1500,Sitting,0.9
+mhealth,Rank scan,1500,Stairs,0.84375
+mhealth,Rank scan,1500,Standing,0.9739130434782609
+mhealth,Rank scan,1500,WaistBends,0.5817307692307693
+mhealth,Rank scan,1500,Walking,0.7956521739130434
+mhealth,Rank scan,3000,ArmsElevation,0.9814814814814815
+mhealth,Rank scan,3000,Crouching,0.6435185185185185
+mhealth,Rank scan,3000,Cycling,1.0
+mhealth,Rank scan,3000,Jogging,0.6391304347826087
+mhealth,Rank scan,3000,Jumping,0.7714285714285715
+mhealth,Rank scan,3000,Lying,0.9
+mhealth,Rank scan,3000,Running,0.808695652173913
+mhealth,Rank scan,3000,Sitting,0.9
+mhealth,Rank scan,3000,Stairs,0.84375
+mhealth,Rank scan,3000,Standing,0.9652173913043478
+mhealth,Rank scan,3000,WaistBends,0.6105769230769231
+mhealth,Rank scan,3000,Walking,0.8043478260869565
+mhealth,Separate FFT,500,ArmsElevation,0.9861111111111112
+mhealth,Separate FFT,500,Crouching,0.625
+mhealth,Separate FFT,500,Cycling,1.0
+mhealth,Separate FFT,500,Jogging,0.5652173913043478
+mhealth,Separate FFT,500,Jumping,0.7714285714285715
+mhealth,Separate FFT,500,Lying,0.9
+mhealth,Separate FFT,500,Running,0.7913043478260869
+mhealth,Separate FFT,500,Sitting,0.9
+mhealth,Separate FFT,500,Stairs,0.8482142857142857
+mhealth,Separate FFT,500,Standing,1.0
+mhealth,Separate FFT,500,WaistBends,0.5865384615384616
+mhealth,Separate FFT,500,Walking,0.7956521739130434
+mhealth,Separate FFT,1500,ArmsElevation,0.9861111111111112
+mhealth,Separate FFT,1500,Crouching,0.6666666666666666
+mhealth,Separate FFT,1500,Cycling,1.0
+mhealth,Separate FFT,1500,Jogging,0.5695652173913044
+mhealth,Separate FFT,1500,Jumping,0.7285714285714285
+mhealth,Separate FFT,1500,Lying,0.9
+mhealth,Separate FFT,1500,Running,0.808695652173913
+mhealth,Separate FFT,1500,Sitting,0.9
+mhealth,Separate FFT,1500,Stairs,0.8526785714285714
+mhealth,Separate FFT,1500,Standing,0.991304347826087
+mhealth,Separate FFT,1500,WaistBends,0.5961538461538461
+mhealth,Separate FFT,1500,Walking,0.7043478260869566
+mhealth,Separate FFT,3000,ArmsElevation,0.9953703703703703
+mhealth,Separate FFT,3000,Crouching,0.6944444444444444
+mhealth,Separate FFT,3000,Cycling,1.0
+mhealth,Separate FFT,3000,Jogging,0.5739130434782609
+mhealth,Separate FFT,3000,Jumping,0.6714285714285714
+mhealth,Separate FFT,3000,Lying,0.9
+mhealth,Separate FFT,3000,Running,0.8043478260869565
+mhealth,Separate FFT,3000,Sitting,0.9
+mhealth,Separate FFT,3000,Stairs,0.8392857142857143
+mhealth,Separate FFT,3000,Standing,0.9130434782608695
+mhealth,Separate FFT,3000,WaistBends,0.5288461538461539
+mhealth,Separate FFT,3000,Walking,0.7086956521739131
+mhealth,Shared FFT,500,ArmsElevation,0.9861111111111112
+mhealth,Shared FFT,500,Crouching,0.625
+mhealth,Shared FFT,500,Cycling,1.0
+mhealth,Shared FFT,500,Jogging,0.5652173913043478
+mhealth,Shared FFT,500,Jumping,0.7714285714285715
+mhealth,Shared FFT,500,Lying,0.9
+mhealth,Shared FFT,500,Running,0.7913043478260869
+mhealth,Shared FFT,500,Sitting,0.9
+mhealth,Shared FFT,500,Stairs,0.8482142857142857
+mhealth,Shared FFT,500,Standing,1.0
+mhealth,Shared FFT,500,WaistBends,0.5865384615384616
+mhealth,Shared FFT,500,Walking,0.7956521739130434
+mhealth,Shared FFT,1500,ArmsElevation,0.9861111111111112
+mhealth,Shared FFT,1500,Crouching,0.6666666666666666
+mhealth,Shared FFT,1500,Cycling,1.0
+mhealth,Shared FFT,1500,Jogging,0.5695652173913044
+mhealth,Shared FFT,1500,Jumping,0.7285714285714285
+mhealth,Shared FFT,1500,Lying,0.9
+mhealth,Shared FFT,1500,Running,0.808695652173913
+mhealth,Shared FFT,1500,Sitting,0.9
+mhealth,Shared FFT,1500,Stairs,0.8526785714285714
+mhealth,Shared FFT,1500,Standing,0.991304347826087
+mhealth,Shared FFT,1500,WaistBends,0.5961538461538461
+mhealth,Shared FFT,1500,Walking,0.7043478260869566
+mhealth,Shared FFT,3000,ArmsElevation,0.9953703703703703
+mhealth,Shared FFT,3000,Crouching,0.6990740740740741
+mhealth,Shared FFT,3000,Cycling,1.0
+mhealth,Shared FFT,3000,Jogging,0.5565217391304348
+mhealth,Shared FFT,3000,Jumping,0.6571428571428571
+mhealth,Shared FFT,3000,Lying,0.9
+mhealth,Shared FFT,3000,Running,0.8043478260869565
+mhealth,Shared FFT,3000,Sitting,0.9
+mhealth,Shared FFT,3000,Stairs,0.8348214285714286
+mhealth,Shared FFT,3000,Standing,0.9130434782608695
+mhealth,Shared FFT,3000,WaistBends,0.5721153846153846
+mhealth,Shared FFT,3000,Walking,0.7304347826086957
+wharf,Full,0,Brush_teeth,0.84375
+wharf,Full,0,Climb_stairs,0.24217118997912318
+wharf,Full,0,Comb_hair,0.7601246105919003
+wharf,Full,0,Descend_stairs,0.2556818181818182
+wharf,Full,0,Drink_glass,0.662962962962963
+wharf,Full,0,Eat_meat,0.0
+wharf,Full,0,Eat_soup,0.0
+wharf,Full,0,Getup_bed,0.5668449197860963
+wharf,Full,0,Liedown_bed,0.014598540145985401
+wharf,Full,0,Pour_water,0.6901408450704225
+wharf,Full,0,Sitdown_chair,0.20833333333333334
+wharf,Full,0,Standup_chair,0.2897959183673469
+wharf,Full,0,Use_telephone,0.2557077625570776
+wharf,Full,0,Walk,0.8199381761978362
+wharf,Rank scan,500,Brush_teeth,0.8504464285714286
+wharf,Rank scan,500,Climb_stairs,0.2860125260960334
+wharf,Rank scan,500,Comb_hair,0.7289719626168224
+wharf,Rank scan,500,Descend_stairs,0.25
+wharf,Rank scan,500,Drink_glass,0.6388888888888888
+wharf,Rank scan,500,Eat_meat,0.0
+wharf,Rank scan,500,Eat_soup,0.0
+wharf,Rank scan,500,Getup_bed,0.5757575757575758
+wharf,Rank scan,500,Liedown_bed,0.029197080291970802
+wharf,Rank scan,500,Pour_water,0.6498993963782697
+wharf,Rank scan,500,Sitdown_chair,0.2625
+wharf,Rank scan,500,Standup_chair,0.30612244897959184
+wharf,Rank scan,500,Use_telephone,0.2465753424657534
+wharf,Rank scan,500,Walk,0.8060278207109737
+wharf,Rank scan,1500,Brush_teeth,0.8370535714285714
+wharf,Rank scan,1500,Climb_stairs,0.29018789144050106
+wharf,Rank scan,1500,Comb_hair,0.7289719626168224
+wharf,Rank scan,1500,Descend_stairs,0.23863636363636365
+wharf,Rank scan,1500,Drink_glass,0.6611111111111111
+wharf,Rank scan,1500,Eat_meat,0.0
+wharf,Rank scan,1500,Eat_soup,0.0
+wharf,Rank scan,1500,Getup_bed,0.5739750445632799
+wharf,Rank scan,1500,Liedown_bed,0.014598540145985401
+wharf,Rank scan,1500,Pour_water,0.647887323943662
+wharf,Rank scan,1500,Sitdown_chair,0.25
+wharf,Rank scan,1500,Standup_chair,0.2897959183673469
+wharf,Rank scan,1500,Use_telephone,0.2557077625570776
+wharf,Rank scan,1500,Walk,0.8176197836166924
+wharf,Rank scan,3000,Brush_teeth,0.8348214285714286
+wharf,Rank scan,3000,Climb_stairs,0.2609603340292276
+wharf,Rank scan,3000,Comb_hair,0.7507788161993769
+wharf,Rank scan,3000,Descend_stairs,0.19318181818181818
+wharf,Rank scan,3000,Drink_glass,0.6277777777777778
+wharf,Rank scan,3000,Eat_meat,0.0
+wharf,Rank scan,3000,Eat_soup,0.0
+wharf,Rank scan,3000,Getup_bed,0.5436720142602496
+wharf,Rank scan,3000,Liedown_bed,0.021897810218978103
+wharf,Rank scan,3000,Pour_water,0.676056338028169
+wharf,Rank scan,3000,Sitdown_chair,0.2125
+wharf,Rank scan,3000,Standup_chair,0.3142857142857143
+wharf,Rank scan,3000,Use_telephone,0.273972602739726
+wharf,Rank scan,3000,Walk,0.8238021638330757
+wharf,Separate FFT,500,Brush_teeth,0.8504464285714286
+wharf,Separate FFT,500,Climb_stairs,0.2860125260960334
+wharf,Separate FFT,500,Comb_hair,0.7289719626168224
+wharf,Separate FFT,500,Descend_stairs,0.25
+wharf,Separate FFT,500,Drink_glass,0.6388888888888888
+wharf,Separate FFT,500,Eat_meat,0.0
+wharf,Separate FFT,500,Eat_soup,0.0
+wharf,Separate FFT,500,Getup_bed,0.5757575757575758
+wharf,Separate FFT,500,Liedown_bed,0.029197080291970802
+wharf,Separate FFT,500,Pour_water,0.6498993963782697
+wharf,Separate FFT,500,Sitdown_chair,0.2625
+wharf,Separate FFT,500,Standup_chair,0.30612244897959184
+wharf,Separate FFT,500,Use_telephone,0.2465753424657534
+wharf,Separate FFT,500,Walk,0.8060278207109737
+wharf,Separate FFT,1500,Brush_teeth,0.8392857142857143
+wharf,Separate FFT,1500,Climb_stairs,0.2881002087682672
+wharf,Separate FFT,1500,Comb_hair,0.7289719626168224
+wharf,Separate FFT,1500,Descend_stairs,0.23863636363636365
+wharf,Separate FFT,1500,Drink_glass,0.662962962962963
+wharf,Separate FFT,1500,Eat_meat,0.0
+wharf,Separate FFT,1500,Eat_soup,0.0
+wharf,Separate FFT,1500,Getup_bed,0.5757575757575758
+wharf,Separate FFT,1500,Liedown_bed,0.021897810218978103
+wharf,Separate FFT,1500,Pour_water,0.6539235412474849
+wharf,Separate FFT,1500,Sitdown_chair,0.24583333333333332
+wharf,Separate FFT,1500,Standup_chair,0.2816326530612245
+wharf,Separate FFT,1500,Use_telephone,0.2557077625570776
+wharf,Separate FFT,1500,Walk,0.8137557959814529
+wharf,Separate FFT,3000,Brush_teeth,0.8482142857142857
+wharf,Separate FFT,3000,Climb_stairs,0.24217118997912318
+wharf,Separate FFT,3000,Comb_hair,0.7445482866043613
+wharf,Separate FFT,3000,Descend_stairs,0.26136363636363635
+wharf,Separate FFT,3000,Drink_glass,0.6444444444444445
+wharf,Separate FFT,3000,Eat_meat,0.0
+wharf,Separate FFT,3000,Eat_soup,0.0
+wharf,Separate FFT,3000,Getup_bed,0.5508021390374331
+wharf,Separate FFT,3000,Liedown_bed,0.014598540145985401
+wharf,Separate FFT,3000,Pour_water,0.6458752515090543
+wharf,Separate FFT,3000,Sitdown_chair,0.23333333333333334
+wharf,Separate FFT,3000,Standup_chair,0.2816326530612245
+wharf,Separate FFT,3000,Use_telephone,0.2420091324200913
+wharf,Separate FFT,3000,Walk,0.8238021638330757
+wharf,Shared FFT,500,Brush_teeth,0.8504464285714286
+wharf,Shared FFT,500,Climb_stairs,0.2860125260960334
+wharf,Shared FFT,500,Comb_hair,0.7289719626168224
+wharf,Shared FFT,500,Descend_stairs,0.25
+wharf,Shared FFT,500,Drink_glass,0.6388888888888888
+wharf,Shared FFT,500,Eat_meat,0.0
+wharf,Shared FFT,500,Eat_soup,0.0
+wharf,Shared FFT,500,Getup_bed,0.5757575757575758
+wharf,Shared FFT,500,Liedown_bed,0.029197080291970802
+wharf,Shared FFT,500,Pour_water,0.6498993963782697
+wharf,Shared FFT,500,Sitdown_chair,0.2625
+wharf,Shared FFT,500,Standup_chair,0.30612244897959184
+wharf,Shared FFT,500,Use_telephone,0.2465753424657534
+wharf,Shared FFT,500,Walk,0.8060278207109737
+wharf,Shared FFT,1500,Brush_teeth,0.8392857142857143
+wharf,Shared FFT,1500,Climb_stairs,0.2881002087682672
+wharf,Shared FFT,1500,Comb_hair,0.7289719626168224
+wharf,Shared FFT,1500,Descend_stairs,0.23863636363636365
+wharf,Shared FFT,1500,Drink_glass,0.662962962962963
+wharf,Shared FFT,1500,Eat_meat,0.0
+wharf,Shared FFT,1500,Eat_soup,0.0
+wharf,Shared FFT,1500,Getup_bed,0.5757575757575758
+wharf,Shared FFT,1500,Liedown_bed,0.021897810218978103
+wharf,Shared FFT,1500,Pour_water,0.6539235412474849
+wharf,Shared FFT,1500,Sitdown_chair,0.24583333333333332
+wharf,Shared FFT,1500,Standup_chair,0.2816326530612245
+wharf,Shared FFT,1500,Use_telephone,0.2557077625570776
+wharf,Shared FFT,1500,Walk,0.8137557959814529
+wharf,Shared FFT,3000,Brush_teeth,0.8459821428571429
+wharf,Shared FFT,3000,Climb_stairs,0.2609603340292276
+wharf,Shared FFT,3000,Comb_hair,0.7445482866043613
+wharf,Shared FFT,3000,Descend_stairs,0.26136363636363635
+wharf,Shared FFT,3000,Drink_glass,0.6370370370370371
+wharf,Shared FFT,3000,Eat_meat,0.0
+wharf,Shared FFT,3000,Eat_soup,0.0
+wharf,Shared FFT,3000,Getup_bed,0.5418894830659536
+wharf,Shared FFT,3000,Liedown_bed,0.021897810218978103
+wharf,Shared FFT,3000,Pour_water,0.647887323943662
+wharf,Shared FFT,3000,Sitdown_chair,0.225
+wharf,Shared FFT,3000,Standup_chair,0.30612244897959184
+wharf,Shared FFT,3000,Use_telephone,0.2374429223744292
+wharf,Shared FFT,3000,Walk,0.8199381761978362
